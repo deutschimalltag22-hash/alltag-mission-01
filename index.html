@@ -3,36 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alltag in Deutschland - Mission 01</title>
+    <title>Deutsch im Alltag - Die Haus-Mission</title>
     <style>
-        body { margin: 0; background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; }
-        .container { position: relative; width: 100%; max-width: 800px; overflow: hidden; border: 2px solid #333; }
-        img { width: 100%; display: block; filter: brightness(0.7); }
-        .hotspot { position: absolute; width: 40px; height: 40px; background: rgba(255, 0, 0, 0.6); border: 2px solid #fff; border-radius: 50%; cursor: pointer; animation: pulse 2s infinite; }
-        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
-        .popup { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%; background: #1a1a1a; padding: 20px; border: 2px solid #ff0000; border-radius: 10px; z-index: 100; box-shadow: 0 0 50px #000; }
-        button { background: #ff0000; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; }
+        body { margin: 0; background: #000; font-family: 'Segoe UI', sans-serif; color: white; display: flex; justify-content: center; align-items: center; min-height: 100vh; overflow: hidden; }
+        .container { position: relative; width: 100%; max-width: 900px; border: 3px solid #ff0000; border-radius: 15px; overflow: hidden; box-shadow: 0 0 50px rgba(255,0,0,0.5); }
+        img { width: 100%; display: block; filter: brightness(0.6); }
+        
+        /* Die pulsierenden Punkte */
+        .hotspot { position: absolute; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; animation: pulse 2s infinite; border: 3px solid white; z-index: 10; }
+        @keyframes pulse { 0% { transform: scale(1); box-shadow: 0 0 0 0px rgba(255,255,255,0.7); } 70% { transform: scale(1.2); box-shadow: 0 0 0 15px rgba(255,255,255,0); } 100% { transform: scale(1); } }
+
+        .overlay { display: none; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 100; justify-content: center; align-items: center; padding: 20px; box-sizing: border-box; }
+        .box { background: #1a1a1a; border: 2px solid #ff0000; padding: 30px; border-radius: 15px; max-width: 450px; text-align: center; }
+        h2 { color: #ffd700; margin-top: 0; }
+        .option { background: #333; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #555; cursor: pointer; transition: 0.3s; }
+        .option:hover { border-color: #ffd700; background: #444; }
+        .res { margin-top: 15px; font-weight: bold; min-height: 20px; }
+        .close-btn { margin-top: 20px; background: #ff0000; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; font-weight: bold; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&q=80&w=1000" alt="Hauseingang">
-        
-        <div class="hotspot" style="top: 40%; left: 60%;" onclick="showPopup()"></div>
 
-        <div id="mission-popup" class="popup">
-            <h2 style="color: #ffd700;">Die Post ist da!</h2>
-            <p>Du findest eine Benachrichtigung im Briefkasten: <br><br><i>"Ihr Paket konnte nicht zugestellt werden. Es liegt in der Filiale zur Abholung bereit."</i></p>
-            <p><b>Frage:</b> Was müssen Sie zur Abholung mitnehmen?</p>
-            <input type="radio" name="q1"> Einen gültigen Lichtbildausweis<br>
-            <input type="radio" name="q1"> Eine Quittung vom Supermarkt<br><br>
-            <button onclick="hidePopup()">Schließen</button>
+<div class="container">
+    <img src="https://images.unsplash.com/photo-1590073242117-28030ee4cce8?auto=format&fit=crop&q=80&w=1200" alt="Hauseingang">
+    
+    <div class="hotspot" style="top: 70%; left: 15%; background: rgba(255, 215, 0, 0.6);" onclick="openM(1)"></div>
+    <div class="hotspot" style="top: 55%; left: 48%; background: rgba(255, 0, 0, 0.6);" onclick="openM(2)"></div>
+    <div class="hotspot" style="top: 40%; left: 65%; background: rgba(0, 242, 255, 0.6);" onclick="openM(3)"></div>
+
+    <div class="overlay" id="ov">
+        <div class="box">
+            <h2 id="title">Mission</h2>
+            <p id="text">Lade...</p>
+            <div id="opts"></div>
+            <div id="res" class="res"></div>
+            <button class="close-btn" onclick="closeM()">Zurück zum Haus</button>
         </div>
     </div>
+</div>
 
-    <script>
-        function showPopup() { document.getElementById('mission-popup').style.display = 'block'; }
-        function hidePopup() { document.getElementById('mission-popup').style.display = 'none'; }
-    </script>
+<script>
+    const data = {
+        1: { t: "Post-Check", p: "Am Briefkasten klebt ein gelber Zettel: 'Abholung am nächsten Werktag'. Was bedeutet das?", o: ["Morgen (wenn kein Sonntag ist)", "In genau zwei Tagen"], c: 0, r: "Richtig! Werktage sind Montag bis Samstag." },
+        2: { t: "Besuch an der Tür", p: "Es klingelt. Jemand sagt: 'Ich bin vom Ablesedienst für die Heizung.' Was tun Sie?", o: ["Ich öffne sofort.", "Ich frage nach dem Termin-Aushang."], c: 1, r: "Korrekt! In Deutschland werden solche Termine meist vorher angekündigt." },
+        3: { t: "Hausordnung", p: "Am Brett steht: 'Mittagsruhe von 13 bis 15 Uhr'. Was ist erlaubt?", o: ["Den Rasen mähen", "In Zimmerlautstärke lesen"], c: 1, r: "Genau! In der Ruhezeit darf man keinen Lärm machen." }
+    };
+
+    function openM(id) {
+        const m = data[id];
+        document.getElementById('title').innerText = m.t;
+        document.getElementById('text').innerText = m.p;
+        const oBox = document.getElementById('opts');
+        oBox.innerHTML = '';
+        m.o.forEach((opt, i) => {
+            const d = document.createElement('div');
+            d.className = 'option';
+            d.innerText = opt;
+            d.onclick = () => {
+                const r = document.getElementById('res');
+                if(i === m.c) { r.innerText = "✅ " + m.r; r.style.color = "#00ff00"; }
+                else { r.innerText = "❌ Das ist leider nicht ganz richtig."; r.style.color = "#ff0000"; }
+            };
+            oBox.appendChild(d);
+        });
+        document.getElementById('ov').style.display = 'flex';
+    }
+
+    function closeM() { 
+        document.getElementById('ov').style.display = 'none'; 
+        document.getElementById('res').innerText = '';
+    }
+</script>
+
 </body>
 </html>
