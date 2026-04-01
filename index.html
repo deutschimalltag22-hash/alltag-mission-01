@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alltag in Deutschland - Mission 01</title>
+    <style>
+        body { margin: 0; background: #000; color: #fff; font-family: sans-serif; display: flex; justify-content: center; }
+        .container { position: relative; width: 100%; max-width: 800px; overflow: hidden; border: 2px solid #333; }
+        img { width: 100%; display: block; filter: brightness(0.7); }
+        .hotspot { position: absolute; width: 40px; height: 40px; background: rgba(255, 0, 0, 0.6); border: 2px solid #fff; border-radius: 50%; cursor: pointer; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.5; } 100% { transform: scale(1); opacity: 1; } }
+        .popup { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 80%; background: #1a1a1a; padding: 20px; border: 2px solid #ff0000; border-radius: 10px; z-index: 100; box-shadow: 0 0 50px #000; }
+        button { background: #ff0000; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="https://images.unsplash.com/photo-1574362848149-11496d93a7c7?auto=format&fit=crop&q=80&w=1000" alt="Hauseingang">
+        
+        <div class="hotspot" style="top: 40%; left: 60%;" onclick="showPopup()"></div>
+
+        <div id="mission-popup" class="popup">
+            <h2 style="color: #ffd700;">Die Post ist da!</h2>
+            <p>Du findest eine Benachrichtigung im Briefkasten: <br><br><i>"Ihr Paket konnte nicht zugestellt werden. Es liegt in der Filiale zur Abholung bereit."</i></p>
+            <p><b>Frage:</b> Was müssen Sie zur Abholung mitnehmen?</p>
+            <input type="radio" name="q1"> Einen gültigen Lichtbildausweis<br>
+            <input type="radio" name="q1"> Eine Quittung vom Supermarkt<br><br>
+            <button onclick="hidePopup()">Schließen</button>
+        </div>
+    </div>
+
+    <script>
+        function showPopup() { document.getElementById('mission-popup').style.display = 'block'; }
+        function hidePopup() { document.getElementById('mission-popup').style.display = 'none'; }
+    </script>
+</body>
+</html>
